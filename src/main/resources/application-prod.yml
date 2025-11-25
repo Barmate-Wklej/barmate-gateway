@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: barmate-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: barmate-seat
+              uri: http://seat:8090
+              predicates:
+                - Path=/api/seat/**
+              order: 0
+
+            - id: barmate-bar
+              uri: http://bar:8091
+              predicates:
+                - Path=/api/bar/**
+              order: 1
+
+            - id: barmate-waiter
+              uri: http://waiter:8092
+              predicates:
+                - Path=/api/waiter/**
+              order: 2
+
+            - id: barmate-order-service
+              uri: http://orders-service:8093
+              predicates:
+                - Path=/api/**
+              order: 3
+
+#            - id: frontend-root
+#              uri: http://localhost:4200
+#              predicates:
+#                - Path=/**
+#              order: 999
+
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
