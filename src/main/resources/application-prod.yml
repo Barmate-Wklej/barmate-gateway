@@ -33,11 +33,11 @@ spring:
                 - Path=/api/**
               order: 3
 
-#            - id: frontend-root
-#              uri: http://localhost:4200
-#              predicates:
-#                - Path=/**
-#              order: 999
+            - id: frontend-root
+              uri: http://frontend:80
+              predicates:
+                - Path=/**
+              order: 999
 
           default-filters:
             - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
